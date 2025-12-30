@@ -82,16 +82,46 @@ class MyApp : Application() {
 }
 ```
 
-## 4. That's It! 🎉
+## 4. (Optional) Enable Location Tracking
+
+**Location is OPT-IN and requires user permission!**
+
+```swift
+// iOS - Request permission first
+import CoreLocation
+
+let locationManager = CLLocationManager()
+locationManager.requestWhenInUseAuthorization()
+
+// After permission granted
+await analytics.enableLocationTracking()
+```
+
+```kotlin
+// Android - Request permission first
+ActivityCompat.requestPermissions(
+    this,
+    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
+    REQUEST_CODE
+)
+
+// After permission granted
+analytics.enableLocationTracking()
+```
+
+**See [PERMISSIONS.md](./PERMISSIONS.md) for complete guide!**
+
+## 5. That's It! 🎉
 
 Now:
 - ✅ **All events are auto-tracked** (screens, taps, swipes, forms, network requests)
-- ✅ **Location data included** (city/state) automatically
+- ✅ **Location data included** (city/state) - if permission granted
 - ✅ **Device info captured** (30+ metrics)
 - ✅ **Crashes logged** with AI analysis
 - ✅ **Dashboard live** at http://localhost:3001
+- ✅ **Works perfectly without location** - it's 100% optional!
 
-## 5. Ask Questions About Your Data
+## 6. Ask Questions About Your Data
 
 Open the dashboard and use the AI Query interface:
 
@@ -131,10 +161,11 @@ Get instant answers with charts and insights!
 - ✅ Memory warnings
 - ✅ Crashes with full context
 
-### Location (if enabled)
-- ✅ City, State, Country
-- ✅ GPS coordinates
-- ✅ Location changes
+### Location (OPT-IN - requires user permission)
+- ✅ City, State, Country (after permission granted)
+- ✅ GPS coordinates (after permission granted)
+- ✅ Location changes (after permission granted)
+- ⚠️ **SDK works perfectly without location!**
 
 ### Performance
 - ✅ App start time
