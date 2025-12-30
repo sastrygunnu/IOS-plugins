@@ -13,6 +13,16 @@ export interface AnalyticsConfig {
   enableCrashReporting?: boolean;
   enablePerformanceMonitoring?: boolean;
   customUserId?: string;
+
+  // PII Configuration (all default to false for privacy)
+  collectPII?: boolean;          // Master switch - enables all PII collection
+  collectEmail?: boolean;        // Collect email addresses
+  collectPhone?: boolean;        // Collect phone numbers
+  collectName?: boolean;         // Collect user names
+  collectAddress?: boolean;      // Collect physical addresses
+  collectIPAddress?: boolean;    // Collect IP addresses
+  collectDeviceId?: boolean;     // Use real device ID (vs anonymous)
+  customPIIFields?: string[];    // Additional fields to treat as PII
 }
 
 export enum PrivacyMode {
