@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: analytics-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=mobile-analytics
+
+  backend:
+    build: ./backend
+    container_name: analytics-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/mobile-analytics
+      - API_KEY=${API_KEY:-your-secret-api-key}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PORT=3000
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    container_name: analytics-dashboard
+    ports:
+      - "3001:3001"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
